@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spotstar - Home</title>
+  <style>
+    /* Import calm Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+/* Reset and Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  transition: all 0.4s ease;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #f5f7fa;
+  color: #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* Container */
+.container {
+  text-align: center;
+  padding: 40px;
+  position: relative;
+}
+
+/* Title */
+.title {
+  font-size: 2.8rem;
+  margin-bottom: 10px;
+  animation: fadeIn 1s ease-in-out;
+}
+
+.title span {
+  color: #6366f1; /* Indigo */
+}
+
+/* Subtitle */
+.subtitle {
+  font-size: 1.1rem;
+  color: #555;
+  margin-bottom: 40px;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+  animation: fadeInUp 1.5s ease;
+}
+
+/* Cards Section */
+.options {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+}
+
+.card {
+  background: #6366f1;
+  color: white;
+  padding: 40px 50px;
+  border-radius: 20px;
+  font-size: 1.3rem;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  transform: scale(1);
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.card p {
+  margin-top: 10px;
+  font-weight: 600;
+}
+
+.card:hover {
+  transform: scale(1.1);
+  background: #4f46e5;
+}
+
+.card.music {
+  background: #ec4899; /* Pink */
+}
+
+.card.music:hover {
+  background: #db2777;
+}
+
+/* Footer */
+footer {
+  margin-top: 60px;
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+a{
+    color: white;
+    text-decoration: none;
+}
+
+/* Theme Toggle */
+.theme-btn {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  background: transparent;
+  border: none;
+  font-size: 1.6rem;
+  cursor: pointer;
+}
+
+/* Dark Mode */
+body.dark-mode {
+  background: #0f172a;
+  color: #d86fdb;
+}
+
+body.dark-mode .title span {
+  color: #a78bfa;
+}
+
+body.dark-mode .subtitle {
+  color: #c942ff;
+}
+
+body.dark-mode .card {
+  background: #1e293b;
+}
+
+body.dark-mode .card.movie {
+  background: #4338ca;
+}
+
+body.dark-mode .card.music {
+  background: #be185d;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.home-btn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: #10b981; /* vibrant green */
+  color: #fff;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(16, 185, 129, 0.5);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+  z-index: 1000;
+}
+
+.home-btn:hover {
+  transform: scale(1.1) rotate(-5deg);
+  background: #059669; /* darker green on hover */
+  box-shadow: 0 10px 20px rgba(16, 185, 129, 0.6);
+}
+
+
+  </style>
+
+</head>
+<body>
+    <button class="home-btn" onclick="location.href='index.html'">🏠 Home</button>
+
+  <div class="container">
+    <!-- Theme Toggle -->
+    <button id="theme-toggle" class="theme-btn" aria-label="Toggle dark mode">
+      🌙
+    </button>
+
+    <!-- Welcome Section -->
+    <h1 class="title">Welcome to <span>Spotstar</span></h1>
+    <p class="subtitle">
+      Dive into your world of <strong>Movies</strong> and <strong>Music</strong>.
+      Choose what you love and start exploring.
+    </p>
+
+    <!-- Options -->
+    <div class="options">
+        <a href="movie.html"> <div class="card movie">
+        🎬
+       <p>Movies</p>
+      </div></a>
+     <a href="music.html"> <div class="card music">
+        🎵
+        <p>Music</p>
+      </div></a>
+    </div>
+
+    <footer>© 2025 Spotstar. All rights reserved.</footer>
+  </div>
+
+  <script>
+    const toggleBtn = document.getElementById('theme-toggle');
+    const body = document.body;
+
+    toggleBtn.addEventListener('click', () => {
+      body.classList.toggle('dark-mode');
+      toggleBtn.textContent = body.classList.contains('dark-mode') ? '☀️' : '🌙';
+    });
+  </script>
+</body>
+</html>

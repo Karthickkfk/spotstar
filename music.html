@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spotstar Music</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+  transition: all 0.3s ease;
+}
+
+body {
+  background: linear-gradient(-45deg, #a78bfa, #93c5fd, #818cf8, #c084fc);
+  background-size: 400% 400%;
+  animation: gradientShift 10s ease infinite;
+  color: #1f2937;
+  min-height: 100vh;
+  padding: 40px 20px;
+}
+
+@keyframes gradientShift {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+/* Header */
+header {
+  text-align: center;
+  margin-bottom: 40px;
+  animation: fadeDown 1s ease;
+}
+
+header h1 {
+  font-size: 2.5rem;
+  color: #1e1b4b;
+}
+
+/* Home Button */
+.home-btn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: #10b981;
+  color: #fff;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(16, 185, 129, 0.5);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+  z-index: 1000;
+}
+
+.home-btn:hover {
+  transform: scale(1.1) rotate(-5deg);
+  background: #059669;
+  box-shadow: 0 10px 20px rgba(16, 185, 129, 0.6);
+}
+
+/* Theme Toggle */
+.theme-toggle {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  background: #c084fc;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.3rem;
+  color: #2e2a47;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.theme-toggle:hover {
+  transform: rotate(25deg) scale(1.1);
+  background: #a78bfa;
+}
+
+/* Section Titles */
+h2 {
+  margin-top: 30px;
+  margin-bottom: 20px;
+  font-size: 1.6rem;
+  color: #4c1d95;
+  animation: fadeIn 1s ease;
+}
+
+/* Card Grid */
+.music-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+  justify-items: center;
+}
+
+/* Floating Cards */
+.card {
+  width: 220px;
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  text-align: center;
+  cursor: pointer;
+  overflow: hidden;
+  animation: float 3s ease-in-out infinite;
+  transition: transform 0.4s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: scale(1.08);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+}
+
+.card img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  border-radius: 15px 15px 0 0;
+}
+
+.card h3 {
+  margin: 10px 0;
+  font-size: 1rem;
+  color: #1f2937;
+}
+
+@keyframes fadeDown {
+  from {opacity: 0; transform: translateY(-30px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Footer */
+footer {
+  margin-top: 60px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #3f3f46;
+}
+
+/* Dark Mode */
+body.dark-mode {
+  background: linear-gradient(-45deg, #1e1b4b, #4c1d95, #312e81, #6d28d9);
+  color: #e9d5ff;
+}
+
+body.dark-mode header h1 { color: #e9d5ff; }
+body.dark-mode h2 { color: #c4b5fd; }
+body.dark-mode .card { background: rgba(0, 0, 0, 0.3); }
+body.dark-mode .card h3 { color: #f3e8ff; }
+body.dark-mode .theme-toggle { background: #7c3aed; color: #f3e8ff; }
+body.dark-mode .home-btn { background: #6366f1; box-shadow: 0 6px 14px rgba(99,102,241,0.5); }
+body.dark-mode .home-btn:hover { background: #4338ca; }
+</style>
+</head>
+
+<body>
+
+<!-- Buttons -->
+<button class="theme-toggle" id="theme-btn">🌙</button>
+<button class="home-btn" onclick="location.href='home.html'">🏠 Home</button>
+
+<header>
+  <h1>🎵 Spotstar Music</h1>
+</header>
+
+<!-- Actors -->
+<h2>🎭 Actors</h2>
+<div class="music-row">
+  <div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/7/74/Vijay_at_Beast_Trailer_Launch.jpg"><h3>Vijay</h3></div>
+  <div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/0/0e/Ajith_Kumar_at_Nerkonda_Paarvai_Audio_Launch.jpg"><h3>Ajith Kumar</h3></div>
+  <div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/8/83/Kamal_Haasan_at_Vikram_success_meet.jpg"><h3>Kamal Haasan</h3></div>
+  <div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/8/8b/Rajinikanth_at_Enthiran_audio_launch.jpg"><h3>Rajinikanth</h3></div>
+</div>
+
+<!-- Playback Singers -->
+<h2>🎤 Playback Singers</h2>
+<div class="music-row">
+  <div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/a/a1/Sid_Sriram_in_2020.jpg"><h3>Sid Sriram</h3></div>
+  <div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/a/af/Anirudh_Ravichander_in_2019.jpg"><h3>Anirudh</h3></div>
+  <div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/e/e8/Shreya_Ghoshal_at_Filmfare_Awards_South_2018.jpg"><h3>Shreya Ghoshal</h3></div>
+  <div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6d/Chinmayi_Sripaada.jpg"><h3>Chinmayi</h3></div>
+</div>
+
+<!-- Music Directors -->
+<h2>🎧 Music Directors</h2>
+<div class="music-row">
+  <div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/7/7e/AR_Rahman_2017.jpg"><h3>A. R. Rahman</h3></div>
+  <div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/f/fd/Yuvan_Shankar_Raja_2015.jpg"><h3>Yuvan Shankar Raja</h3></div>
+  <div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/8/8c/Harris_Jayaraj.jpg"><h3>Harris Jayaraj</h3></div>
+  <div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/0/0a/D._Imman_2018.jpg"><h3>D. Imman</h3></div>
+</div>
+
+<!-- Lyricists -->
+<h2>✍️ Lyricists</h2>
+<div class="music-row">
+  <div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/4/4d/Vairamuthu_2020.jpg"><h3>Vairamuthu</h3></div>
+  <div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/f/f4/Thamarai_in_2019.jpg"><h3>Thamarai</h3></div>
+  <div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/7/7c/Pa._Vijay_in_2017.jpg"><h3>Pa. Vijay</h3></div>
+  <div class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Na._Muthukumar_in_2014.jpg"><h3>Na. Muthukumar</h3></div>
+</div>
+
+<footer>© 2025 Spotstar Music — Tamil Melodies Forever 🎶</footer>
+
+<script>
+const themeBtn = document.getElementById('theme-btn');
+const body = document.body;
+
+themeBtn.addEventListener('click', () => {
+  body.classList.toggle('dark-mode');
+  themeBtn.textContent = body.classList.contains('dark-mode') ? '☀️' : '🌙';
+});
+</script>
+
+</body>
+</html>
+a

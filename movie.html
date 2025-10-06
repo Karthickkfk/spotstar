@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spotstar Movies</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+      transition: all 0.4s ease;
+    }
+
+    body {
+      background: #e6e6fa; /* light lavender */
+      color: #2e2a47; /* deep violet */
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+      animation: fadeDown 1s ease;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      color: #5b21b6;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    /* Language Buttons */
+    .language-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 40px;
+      animation: fadeInUp 1.3s ease;
+    }
+
+    .language-buttons button {
+      background: #c084fc;
+      border: none;
+      color: #2e2a47;
+      padding: 10px 20px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 600;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .language-buttons button:hover {
+      background: #f782e3;
+      transform: scale(1.1);
+    }
+
+    /* Theme Toggle */
+    .theme-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #c084fc;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.3rem;
+      color: #2e2a47;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .theme-toggle:hover {
+      background: #a78bfa;
+      transform: rotate(25deg);
+    }
+
+    /* Movie Grid */
+    .movie-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 25px;
+      width: 100%;
+      max-width: 1100px;
+      animation: fadeIn 1.5s ease;
+    }
+
+    .movie-card {
+      background: linear-gradient(145deg, #c084fc, #a78bfa);
+      border-radius: 20px;
+      overflow: hidden;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      cursor: pointer;
+      animation: float 3s ease-in-out infinite;
+      transform: scale(1);
+    }
+
+    .movie-card:hover {
+      transform: scale(1.08);
+    }
+
+    .movie-card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 15px;
+    }
+
+    .movie-card h3 {
+      color: #fff;
+      margin: 12px 0;
+      font-size: 1.1rem;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 50px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #4b5563;
+      animation: fadeInUp 1.5s ease;
+    }
+
+    /* Animations */
+    @keyframes fadeDown {
+      from {opacity: 0; transform: translateY(-30px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    @keyframes fadeInUp {
+      from {opacity: 0; transform: translateY(30px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    /* Dark Mode */
+    body.dark-mode {
+      background: #2e1a47; /* dark violet */
+      color: #e9d5ff;
+    }
+
+    body.dark-mode header h1 {
+      color: #e9d5ff;
+    }
+
+    body.dark-mode .language-buttons button {
+      background: #7c3aed;
+      color: #f3e8ff;
+    }
+
+    body.dark-mode .language-buttons button:hover {
+      background: #6d28d9;
+    }
+
+    body.dark-mode .movie-card {
+      background: linear-gradient(145deg, #5b21b6, #4c1d95);
+    }
+
+    body.dark-mode .theme-toggle {
+      background: #7c3aed;
+      color: #f5f3ff;
+    }
+
+    body.dark-mode footer {
+      color: #c4b5fd;
+
+
+    }
+    a{
+        text-decoration: none;
+        color: white;
+    }
+    .home-btn {
+  position: fixed;
+  top: 20px;
+left: 20px;
+  background: #10b981; /* vibrant green */
+  color: #fff;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(16, 185, 129, 0.5);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+  z-index: 1000;
+}
+
+.home-btn:hover {
+  transform: scale(1.1) rotate(-5deg);
+  background: #059669; /* darker green on hover */
+  box-shadow: 0 10px 20px rgba(16, 185, 129, 0.6);
+}
+
+  </style>
+</head>
+<body>
+    <button class="home-btn" onclick="location.href='home.html'">🏠 Home</button>
+
+  <button class="theme-toggle" id="theme-btn">🌙</button>
+
+  <header>
+    <h1>🎬 Spotstar Movies</h1>
+  </header>
+
+  <!-- Language Buttons -->
+  <div class="language-buttons">
+  <a href="tamil.html">  <button>Tamil</button></a>
+    <button>Hindi</button>
+    <button>English</button>
+    <button>Telugu</button>
+    <button>Malayalam</button>
+    <button>Kannada</button>
+    <button>Japanese</button>
+    <button>Korean</button>
+    <button>Spanish</button>
+    <button>French</button>
+  </div>
+
+  <!-- Movie Boxes -->
+  <div class="movie-grid">
+    <div class="movie-card">
+      <img src="Img/jana.webp" alt="Movie 1">
+      <h3>Jana Nayagan</h3>
+    </div>
+    <div class="movie-card">
+      <img src="Img/coolie.webp" alt="Movie 2">
+      <h3>Coolie</h3>
+    </div>
+    <div class="movie-card">
+      <img src="Img/lik.webp" alt="Movie 3">
+      <h3>LIK</h3>
+    </div>
+    <div class="movie-card">
+      <img src="Img/kaithi.webp" alt="Movie 4">
+      <h3>Kaithi</h3>
+    </div>
+    <div class="movie-card">
+      <img src="Img/lokah.webp" alt="Movie 5">
+      <h3>Lokah</h3>
+    </div>
+    <div class="movie-card">
+      <img src="Img/maaman.webp" alt="Movie 6">
+      <h3>Maman</h3>
+    </div>
+    <div class="movie-card">
+      <img src="Img/idly.webp" alt="Movie 7">
+      <h3>Idly Kadai</h3>
+    </div>
+    <div class="movie-card">
+      <img src="Img/jai.webp" alt="Movie 8">
+      <h3>Jai Bhim</h3>
+    </div>
+    <div class="movie-card">
+      <img src="Img/padman.webp" alt="Movie 9">
+      <h3>Padman</h3>
+    </div>
+    <div class="movie-card">
+      <img src="Img/maharaja.webp" alt="Movie 10">
+      <h3>Maharaja</h3>
+    </div>
+  </div>
+
+  <footer>© 2025 Spotstar. Enjoy your movies!</footer>
+
+  <script>
+    const themeBtn = document.getElementById('theme-btn');
+    const body = document.body;
+
+    themeBtn.addEventListener('click', () => {
+      body.classList.toggle('dark-mode');
+      themeBtn.textContent = body.classList.contains('dark-mode') ? '☀️' : '🌙';
+    });
+  </script>
+</body>
+</html>

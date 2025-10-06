@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotstar Tamil Movies</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: all 0.4s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(-45deg, #ee8ed6, #7fdd76, #e4d86a, #9185d8, #ff9dce, #95daf5, #f37777);
+            background-size: 400% 400%;
+            animation: gradientShift 5s ease infinite;
+            color: #2e2a47;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 20%;
+            }
+
+            20% {
+                background-position: 20% 40%;
+            }
+
+            40% {
+                background-position: 40% 60%;
+            }
+
+            60% {
+                background-position: 60% 70%;
+            }
+
+            70% {
+                background-position: 70% 80%;
+            }
+
+            90% {
+                background-position: 90% 100%;
+            }
+
+            100% {
+                background-position: 100% 0%;
+            }
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeDown 1s ease;
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            color: #6b21a8;
+            letter-spacing: 1px;
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #f472b6;
+            border: none;
+            padding: 12px 16px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.3rem;
+            color: #fff;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(25deg) scale(1.15);
+            background: #ec4899;
+        }
+
+        h2 {
+            margin-top: 30px;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            text-align: left;
+            color: #7e22ce;
+            animation: fadeIn 1s ease;
+        }
+
+        .movie-row {
+
+            display: flex;
+            overflow-x: auto;
+            gap: 54px;
+            padding-bottom: 10px;
+            scrollbar-width: none;
+        }
+
+        .movie-row::-webkit-scrollbar {
+            display: none;
+        }
+
+        .card {
+            flex: 0 0 200px;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 18px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+            text-align: center;
+            cursor: pointer;
+            backdrop-filter: blur(8px);
+            transition: transform 0.3s ease, background 0.4s ease;
+        }
+
+        .card:hover {
+            transform: scale(1.12);
+            background: rgba(255, 255, 255, 0.6);
+        }
+
+        .card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 18px 18px 0 0;
+        }
+
+        .card h3 {
+            margin: 12px 0 10px;
+            font-size: 1.1rem;
+            color: #1e1b4b;
+            font-weight: 600;
+        }
+
+        footer {
+            margin-top: 60px;
+            text-align: center;
+            font-size: 0.95rem;
+            color: #3f3f46;
+        }
+
+        @keyframes fadeDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Dark Mode */
+        body.dark-mode {
+            background: linear-gradient(-45deg, #2e0c66, #630036, #174e01, #720059);
+            background-size: 400% 400%;
+            animation: gradientShift 5s ease infinite;
+            color: #e9d5ff;
+        }
+
+        body.dark-mode header h1 {
+            color: #e9d5ff;
+        }
+
+        body.dark-mode h2 {
+            color: #c4b5fd;
+        }
+
+        body.dark-mode .card {
+            background: rgba(0, 0, 0, 0.35);
+        }
+
+        body.dark-mode .card h3 {
+            color: #ede9fe;
+        }
+
+        body.dark-mode .theme-toggle {
+            background: #a855f7;
+            color: #f3e8ff;
+        }
+        .home-btn {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  background: #10b981; /* vibrant green */
+  color: #fff;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(16, 185, 129, 0.5);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+  z-index: 1000;
+}
+
+.home-btn:hover {
+  transform: scale(1.1) rotate(-5deg);
+  background: #059669; /* darker green on hover */
+  box-shadow: 0 10px 20px rgba(16, 185, 129, 0.6);
+}
+
+    </style>
+</head>
+
+<body>
+    <button class="home-btn" onclick="location.href='movie.html'">🏠 Home</button>
+
+    <button class="theme-toggle" id="theme-btn">🌙</button>
+
+    <header>
+        <h1>🎬 Spotstar Tamil Movies</h1>
+    </header>
+
+    <h2>🎭 Actors</h2>
+    <div class="movie-row">
+        <div class="card"><img src="Img/vijay.webp">
+            <h3>Vijay</h3>
+        </div>
+        <div class="card"><img src="Img/ajith.webp">
+            <h3>Ajith Kumar</h3>
+        </div>
+        <div class="card"><img src="Img/kamal.webp">
+            <h3>Kamal Haasan</h3>
+        </div>
+        <div class="card"><img src="Img/rajini.webp">
+            <h3>Rajinikanth</h3>
+        </div>
+        <div class="card"><img src="Img/surya.webp">
+            <h3>Suriya</h3>
+        </div>
+    </div>
+
+    <h2>🎬 Directors</h2>
+    <div class="movie-row">
+        <div class="card"><img src="Img/lokesh.webp">
+            <h3>Lokesh Kanagaraj</h3>
+        </div>
+        <div class="card"><img src="Img/mani.webp">
+            <h3>Mani Ratnam</h3>
+        </div>
+        <div class="card"><img src="Img/shankar.webp">
+            <h3>Shankar</h3>
+        </div>
+        <div class="card"><img src="Img/nelson1.webp">
+            <h3>Nelson</h3>
+        </div>
+        <div class="card"><img src="Img/vetrimaran.webp">
+            <h3>Vetrimaaran</h3>
+        </div>
+    </div>
+
+    <h2>😂 Comedy</h2>
+    <div class="movie-row">
+        <div class="card"><img src="Img/boss.webp">
+            <h3>Boss Engira Bhaskaran</h3>
+        </div>
+        <div class="card"><img src="Img/nanban.webp">
+            <h3>Nanban</h3>
+        </div>
+        <div class="card"><img
+                src="https://imgs.search.brave.com/WtI-sK-m5pqN4r0U1Xn9dtg6FaGzgNtaXuW69Y4O9OE/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93YWxs/cGFwZXJjYXZlLmNv/bS93cC93cDc4NTIx/NzcuanBn">
+            <h3>OK OK</h3>
+        </div>
+        <div class="card"><img
+                src="https://imgs.search.brave.com/60RD3Hap2KQ_T5KM48y6i6x5XcSZ2rR5iJHIQcVrnvA/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9pbWFn/ZXMuZmlsbWliZWF0/LmNvbS93ZWJwL3Bo/LWJpZy8yMDE3LzA4/L2ltc2FpLWFyYXNh/bi0yM2FtLXB1bGlr/ZXNpLXBvc3RlcnNf/MTUwMzQ4NzMzMjEw/LmpwZw">
+            <h3>Imsai Arasan 23M Pulikesi</h3>
+        </div>
+    </div>
+
+    <h2>👻 Horror</h2>
+    <div class="movie-row">
+        <div class="card"><img src="https://imgs.search.brave.com/OuRd2DhY8m-dEDxnwWK2SJCGT8sLcThdpxONvI48Rm0/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9hc3Nl/dHMtaW4uYm1zY2Ru/LmNvbS9pZWRiL21v/dmllcy9pbWFnZXMv/bW9iaWxlL3RodW1i/bmFpbC94bGFyZ2Uv/Y2hhbmRyYW11a2hp/LWV0MDAwMDUzNzEt/MTYtMTItMjAyMC0w/NC00OS01Ny5qcGc">
+            <h3>Chandramukhi</h3>
+        </div>
+        <div class="card"><img src="https://imgs.search.brave.com/HZ20FvDqwLfDQ5CeUmabL5HgOeB-GQ5S2-4N5o_W8gE/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9zdGF0/aWMudG9paW1nLmNv/bS90aHVtYi9pbWdz/aXplLTIzNDU2LG1z/aWQtNzg5MTI5NDcs/d2lkdGgtNjAwLHJl/c2l6ZW1vZGUtNC83/ODkxMjk0Ny5qcGc">
+            <h3>Kanchana</h3>
+        </div>
+        <div class="card"><img src="https://imgs.search.brave.com/5QzRppQeR81VZ4E-yN7wWD_qxVjGwX651UjbKDcF7Bs/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tLm1l/ZGlhLWFtYXpvbi5j/b20vaW1hZ2VzL0kv/NTFCdHlRc3EtSUwu/anBn">
+            <h3>Muni</h3>
+        </div>
+        <div class="card"><img src="https://imgs.search.brave.com/bFQB_z6jrllvYnb2qfGjE8KSw3mZRiC05YXNSsncTnk/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9zdGF0/aWMubW92aWVjcm93/LmNvbS9nYWxsZXJ5/LzIwMTQwNDEwLzIx/MTMxLXBpenphX3Rh/bWlsX21vdmllX3Jl/bGVhc2VfcG9zdGVy/c192aWpheV9zZXRo/dXBhdGhpX3JhbXlh/X25hbWJlZXNhbl8x/NWIyYjYzLmpwZw">
+            <h3>Pizza</h3>
+        </div>
+    </div>
+
+    <h2>🔥 Commercial</h2>
+    <div class="movie-row">
+        <div class="card"><img src="https://imgs.search.brave.com/ckIkO2tiP6o2YejEgj6b47TxBOyEaqKlTX5XbEsUFYk/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9pLmV0/c3lzdGF0aWMuY29t/LzM5MzA4MjU1L2Mv/MjUwMC8yNTAwLzAv/MC9pbC83NDk0NDYv/NDU5NTE0ODc0Mi9p/bF8zMDB4MzAwLjQ1/OTUxNDg3NDJfZXJ6/Zy5qcGc">
+            <h3>Leo</h3>
+        </div>
+        <div class="card"><img src="https://imgs.search.brave.com/2mrZYuMJ-uoOOGQH1BKEOqcy39K7jrq-vv76u-lRXtk/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9zdGF0/aWMubW92aWVjcm93/LmNvbS9tb3ZpZXMv/MC12aWtyYW0vMTkx/NDM0LTE5MTQzMS1W/aWtyYW1fMjAyMV9G/aXJzdF9sb29rLXB4/MjE0LmpwZw">
+            <h3>Vikram</h3>
+        </div>
+        <div class="card"><img src="https://imgs.search.brave.com/kySCdDJNrG-p6Exp81do4wSsMEmVEAHhspaP0GZ1STg/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9pLnBp/bmltZy5jb20vb3Jp/Z2luYWxzLzA3L2Ux/LzU4LzA3ZTE1OGZi/ZWQ3NTdhNjVkYTEw/NDYwYTgyZjlkZTRl/LmpwZw">
+            <h3>Thunivu</h3>
+        </div>
+        <div class="card"><img src="https://imgs.search.brave.com/5AAg4TyAQHeSp7JlIxb1RXeKzatK-2DyiUcwUWSPpeU/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9kMzJx/eXM5YTZ3bTluby5j/bG91ZGZyb250Lm5l/dC9pbWFnZXMvbW92/aWVzL3Bvc3Rlci9l/Yy8zNDEzN2YyYWJm/MThhMzUwOTI3ODFm/ZWEwY2I2N2FiY18z/MDB4NDQyLmpwZWc_/dD0xNjQ5MTE5MjMz">
+            <h3>Beast</h3>
+        </div>
+    </div>
+
+    <footer>© 2025 Spotstar. Tamil Cinema Forever ❤️</footer>
+
+    <script>
+        const themeBtn = document.getElementById('theme-btn');
+        const body = document.body;
+
+        themeBtn.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            themeBtn.textContent = body.classList.contains('dark-mode') ? '☀️' : '🌙';
+        });
+    </script>
+</body>
+
+</html>
